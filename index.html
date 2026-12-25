@@ -17,28 +17,34 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-.hero{background:var(--slab);color:#14171c;padding-block:28px 40px}.by{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;margin-bottom:34px}.by span+span{font-weight:500}
-h1{font-size:clamp(32px,5.4vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.02em}.hero p{margin-top:12px;max-width:44em}
-form{display:flex;gap:8px;margin-top:26px}form input{flex:1;height:60px;border:2px solid #14171c;border-radius:6px;background:#fff;color:#14171c;padding:0 18px;font-size:18px}form input::placeholder{color:#5f6570}
-form button{height:60px;padding:0 28px;border:0;border-radius:6px;background:#14171c;color:#fff;font-weight:700;font-size:17px}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ch button{min-height:44px;padding:0 14px;border:1px solid #14171c;background:none;border-radius:6px;font-size:15px;color:#14171c}.ch button:hover{background:#fff}
-@media(max-width:520px){form{flex-direction:column}form input{flex:none;font-size:16px}}
-</style>
-<header class="hero"><div class="w">
-<div class="by"><span>정종욱 세무팀장</span><span>법률 제22150호(2026.12.22. 공포) 기준</span></div>
-<h1>가업상속공제 대상 업종 조회</h1>
-<p>2027년 7월 1일 이후 상속이 개시되면 법률 별표에 적힌 737개 업종이 기준이 됩니다. 업종을 입력하면 현행과 개정 기준의 판정을 함께 보여 드립니다.</p>
-<form id="f" role="search"><input id="q" autocomplete="off" aria-label="업종명 또는 업종코드" placeholder="업종명, 표준산업분류 5자리, 국세청 업종코드 6자리"><button>조회</button></form>
-<div class="ch" id="ch"></div>
-</div></header>
-<style>
-#out{padding-block:28px 8px}#sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}#sum b{font-size:18px}
+.top{background:var(--slab);color:#14171c}.top .w{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding-block:14px;font-weight:700}.top span+span{font-weight:500}
+.first{padding-block:28px 12px}.box{border:1px solid var(--line);border-radius:10px;padding:28px}
+h1{font-size:clamp(25px,3.6vw,34px);line-height:1.3;font-weight:800;letter-spacing:-.01em}.intro p{margin-top:12px;max-width:52em}
+.find{border:2px solid var(--ink);margin-top:20px}.find h2{font-size:24px;margin:0 0 6px}
+form{display:flex;gap:8px;margin-top:18px}form input{flex:1;height:56px;border:1px solid #767d88;border-radius:6px;background:var(--bg);color:var(--ink);padding:0 16px;font-size:17px}form input::placeholder{color:var(--mute);opacity:1}
+form button{height:56px;padding:0 28px;border:0;border-radius:6px;background:#ffd84a;color:#14171c;font-weight:700;font-size:17px}form button:hover{background:#f2c935}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.ch button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:6px;font-size:15px}.ch button:hover{border-color:var(--ink)}
+.care{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.care h3{font-size:17px;margin-bottom:8px}.care ol{margin:0;padding-left:1.4em}.care li{margin-bottom:8px;max-width:none}.care .key{color:var(--no);font-weight:700}
+#out:not(:empty){padding-top:22px}#sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}#sum b{font-size:18px}
 .sm{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:none}
 .card{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:10px}.card h3{font-size:19px;line-height:1.4}.card h3 i{font-style:normal;font-variant-numeric:tabular-nums;margin-right:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two>div{border-radius:6px;padding:12px 14px}.two small{display:block;font-size:14px;color:var(--ink)}.two strong{font-size:21px;line-height:1.35}.two p{color:var(--ink);font-size:15px;margin-top:4px}.nt{font-size:14px;margin-top:10px;color:var(--mute)}
-@media(max-width:560px){.two{grid-template-columns:1fr}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.box{padding:20px 16px}form{flex-direction:column}form input{flex:none;font-size:16px}}
 </style>
-<main><div class="w" id="out" aria-live="polite"><p id="load" class="mute">업종 자료를 불러오는 중입니다.</p></div>
+<header class="top"><div class="w"><span>정종욱 세무팀장</span><span>법률 제22150호(2026.12.22. 공포) 기준</span></div></header>
+<main><div class="w first">
+<div class="box intro"><h1>가업상속공제 대상 업종 조회<br>물려줄 사업의 업종부터 확인하십시오</h1>
+<p>2026년 12월 22일 공포된 개정 상속세 및 증여세법은 가업상속공제 업종을 법률 별표에 직접 정했습니다. 표준산업분류(11차) 세세분류로 <b>737개 업종</b>이며, <b>2027년 7월 1일 이후</b> 상속이 개시되는 경우부터 적용합니다.</p></div>
+<div class="box find"><h2>업종으로 대상 여부 조회</h2>
+<p><b>업종명</b>, <b>표준산업분류 5자리</b>, <b>국세청 업종코드 6자리</b> 중 아는 것을 입력하면 현행과 개정 기준을 나란히 보여 드립니다.</p>
+<form id="f" role="search"><input id="q" autocomplete="off" aria-label="업종명 또는 업종코드" placeholder="예: 제과점, 56150, 552301"><button>조회하기</button></form>
+<div class="ch"><span class="mute">예시</span><span id="ch" style="display:contents"></span></div>
+<div id="out" aria-live="polite"><p id="load" class="mute">업종 자료를 불러오는 중입니다.</p></div>
+<div class="care"><h3>조회 전에 알아 두실 점</h3><ol>
+<li>판정은 <b>표준산업분류 5자리</b>를 기준으로 합니다. 국세청 업종코드를 입력하면 홈택스의 2026년 귀속 연계표로 바꿔서 찾습니다.</li>
+<li><b>2027년 6월 30일까지</b> 상속이 개시되면 종전 규정을 적용합니다. 그래서 두 시기의 판정을 함께 표시합니다.</li>
+<li class="key">업종이 맞아도 공제가 확정되는 것은 아닙니다. 개정 후에는 피상속인이 20년 이상 경영했어야 하고, 전문 기술이나 경영상 노하우에 대한 심사를 통과해야 하며, 상속 후 10년(경영기간이 30년 미만이면 더 길게) 사후관리를 받습니다.</li>
+</ol></div></div></div>
 <style>
 #bars{margin-top:22px}.r{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:14px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:6px 0}.r:hover,.r[aria-expanded=true]{background:var(--okb)}
 .t{height:18px;background:var(--line)}.t i{display:block;height:100%;background:var(--ok)}.r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -62,7 +68,7 @@ ul{padding-left:1.2em;margin:16px 0 0}li{margin-bottom:9px;max-width:62em}a{colo
 <li><b>비대상이어도 예외가 있습니다.</b> 개정 후에는 백년소상공인과 명문장수기업이 업종 요건을 갖춘 것으로 인정됩니다. 대통령령으로 업종이 추가될 수도 있습니다. 현행 기준에서도 백년소상공인 등 개별 법률에 따른 사업은 대상이 될 수 있습니다.</li>
 <li><b>대상이어도 제외될 수 있습니다.</b> 다른 사람에게서 제공받은 기술이나 노하우로 사업하는 경우 등은 시행령에서 제외 범위를 정합니다.</li>
 <li><b>경영기간 중 업종을 바꿨다면</b> 개정 후에는 가업상속공제심사위원회의 심사를 거쳐 인정받아야 합니다.</li>
-<li><b>국세청 업종코드 변환은 참고용입니다.</b> 홈택스의 2026년 귀속 연계표(11차 표준산업분류)를 사용했습니다. 이후 신설되거나 바뀐 코드는 홈택스에서 확인해 주십시오.</li>
+<li><b>국세청 업종코드 변환은 참고용입니다.</b> 이후 신설되거나 바뀐 코드는 홈택스에서 확인해 주십시오.</li>
 </ul></div></section>
 <section><div class="w"><h2>근거 자료</h2><ul>
 <li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=292827">상속세 및 증여세법 일부개정법률, 법률 제22150호(2026.12.22. 공포)</a>: 제18조의2, 별표, 부칙</li>
@@ -79,7 +85,7 @@ const $=i=>document.getElementById(i),META={"sec": {"A": "농업, 임업 및 어
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nz=s=>s.toLowerCase().replace(/[\sㆍ·・,()]/g,'');
 // 자주 쓰는 말 → 세세분류 코드
 const AL={'카페':['56221','56229','56150'],'커피숍':['56221'],'베이커리':['56150','56221','10602'],'빵집':['56150'],'식당':['56111','56112','56113','56114','56130'],'약국':['47811'],'마트':['47111','47112','47119','47121'],'헬스장':['91131','91132'],'모텔':['55102'],'호텔':['55101'],'카센터':['95211','95212'],'정비소':['95211','95212'],'미용실':['96112'],'어린이집':['87210'],'유치원':['85110'],'요양원':['87111'],'임대업':['68111','68112','68119'],'주차장':['52915'],'창고업':['52101','52102','52103','52104','52109'],'택배':['49401'],'소프트웨어':['58211','58212','58219','58221','58222','62010'],'병원':['86101','86102','86103','86104','86105'],'의원':['86201','86202','86203','86204']};
-$('ch').innerHTML=['베이커리','병원','주차장','박물관','10111','701201'].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('');
+$('ch').innerHTML=['베이커리','병원','주차장','자동차 부품','56150','701201'].map(x=>`<button type="button" data-q="${x}">${x}</button>`).join('');
 $('cmp').innerHTML=[['피상속인 경영기간','10년 이상','20년 이상'],['공제한도','10년 이상 300억원, 20년 이상 400억원, 30년 이상 600억원','경영 연수 × 20억원, 50년 이상은 1,000억원'],['업종 규정','시행령 별표(대·중·소분류 중심)','법률 별표(세세분류 737개)'],['기술·노하우 심사','없음','가업상속공제심사위원회 심사를 거쳐 인정받아야 함'],['사후관리 기간','5년','10년. 경영기간 20년 이상 30년 미만이면 30년에서 경영 연수를 뺀 기간을 더함'],['이행상황 공시','없음','일정 규모 이상 가업은 매년 국세청 홈페이지에 공시']].map(r=>`<tr><th scope="row">${r[0]}</th><td data-l="2027.6.30.까지">${r[1]}</td><td data-l="2027.7.1. 이후">${r[2]}</td></tr>`).join('');
 let D=[],by={},T=[],nk={},res=[],shown=0,last='';
 const box=(t,s,n)=>`<div class="${s}"><small>${t}</small><strong>${L[s]}</strong>${n?`<p>${esc(n)}</p>`:''}</div>`;
@@ -110,7 +116,7 @@ $('f').onsubmit=e=>{e.preventDefault();go($('q').value)};
 $('ch').onclick=e=>{const q=e.target.dataset.q;if(q)go(q)};
 let boot=null;const h=window.claude?.hot;h?.snapshot?.(()=>({q:$('q').value,last,open,flt}));
 Promise.resolve([window.IND,window.NTS]).then(([a,b])=>{D=a;T=b;D.forEach(r=>by[r[0]]=r);T.forEach(t=>(nk[t[2]]??=[]).push(t[0]));
- const st=d=>{open=d.open||null;flt=d.flt||'A';bars();const typed=$('q').value;go(typed||d.last||'베이커리');if(!typed&&d.q)$('q').value=d.q;};
+ const st=d=>{open=d.open||null;flt=d.flt||'A';bars();const typed=$('q').value;typed||d.last?go(typed||d.last):home();if(!typed&&d.q)$('q').value=d.q;};
  h?.ready?h.ready(st):st(h?.data??{})}).catch(()=>{$('out').innerHTML='<p>업종 자료를 불러오지 못했습니다. 페이지를 새로고침해 주십시오.</p>'});
 }
 </script></body></html>
